@@ -1,0 +1,101 @@
+{
+  "name": "@jbpark/git-canvas",
+  "version": "0.0.0",
+  "description": "Presentational React components for visualizing and interacting with git repositories",
+  "keywords": [
+    "react",
+    "git",
+    "commit-graph",
+    "diff",
+    "components",
+    "typescript",
+    "tailwindcss"
+  ],
+  "author": "jbpark",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pjb0811/git-canvas.git"
+  },
+  "homepage": "https://github.com/pjb0811/git-canvas",
+  "bugs": {
+    "url": "https://github.com/pjb0811/git-canvas/issues"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b && tsdown",
+    "lint": "eslint .",
+    "check-types": "tsc -b",
+    "test": "vitest run --passWithNoTests",
+    "format": "prettier --write .",
+    "changeset": "changeset",
+    "prepublishOnly": "pnpm build",
+    "prepare": "husky"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,ts,tsx,css,md,json}": "prettier --write",
+    "**/*.{js,jsx,ts,tsx}": [
+      "bash -c 'pnpm lint'",
+      "bash -c 'tsc -b'"
+    ]
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+    "@tsdown/css": "^0.23.8",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.0.1",
+    "lint-staged": "^17.6.3",
+    "postcss": "^8.5.34",
+    "postcss-import": "^17.0.1",
+    "prettier": "^3.10.1",
+    "prettier-plugin-classnames": "^0.10.5",
+    "prettier-plugin-merge": "^0.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.8",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

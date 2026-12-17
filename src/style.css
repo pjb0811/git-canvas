@@ -1,0 +1,9 @@
+/*
+ * Tailwind without its preflight layer: preflight is a document-wide reset,
+ * and a component library's stylesheet must not restyle the host page.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@source './';

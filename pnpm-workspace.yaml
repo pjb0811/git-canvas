@@ -1,0 +1,3 @@
+# pnpm 11+ reads only auth and registry settings from .npmrc, so pnpm
+# settings live here.
+strictPeerDependencies: false

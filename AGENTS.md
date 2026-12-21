@@ -1,6 +1,28 @@
 ## Status
 
-The repository is in early planning: only `README.md` exists, with no source, package or tooling yet. Add sections here for commands, structure and release once they exist.
+Package tooling is set up; no components exist yet. The package is not published to npm.
+
+## Commands
+
+Use the pnpm version pinned by `packageManager` in `package.json` (`corepack enable` picks it up).
+
+```bash
+pnpm install
+pnpm lint          # ESLint
+pnpm check-types   # tsc -b
+pnpm test          # Vitest (jsdom)
+pnpm build         # tsc -b, then tsdown into dist/
+pnpm format        # Prettier
+pnpm changeset     # add a changeset for a user-facing change
+```
+
+CI (`.github/workflows/ci.yml`) runs lint, type check, test and build on every pull request.
+
+## Structure
+
+- `src/index.ts`: the public API barrel. Export every public component and type from here.
+- `src/style.css`: the Tailwind v4 stylesheet, built to `dist/style.css` and exported as `@jbpark/git-canvas/style.css`. It leaves out Tailwind's preflight so it does not reset the host page.
+- `tsdown.config.ts`: the ESM build with type declarations and CSS extraction.
 
 ## Comments
 

@@ -21,6 +21,7 @@ CI (`.github/workflows/ci.yml`) runs lint, type check, test and build on every p
 ## Structure
 
 - `src/index.ts`: the public API barrel. Export every public component and type from here.
+- `src/model/`: the public data types (commits, refs, diffs, repository state) and `fixtures.ts`, sample data for tests that is not exported.
 - `src/style.css`: the Tailwind v4 stylesheet, built to `dist/style.css` and exported as `@jbpark/git-canvas/style.css`. It leaves out Tailwind's preflight so it does not reset the host page.
 - `tsdown.config.ts`: the ESM build with type declarations and CSS extraction.
 

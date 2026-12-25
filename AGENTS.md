@@ -13,6 +13,7 @@ pnpm check-types   # tsc -b
 pnpm test          # Vitest (jsdom)
 pnpm build         # tsc -b, then tsdown into dist/
 pnpm format        # Prettier
+pnpm format:check  # Prettier, without writing
 pnpm changeset     # add a changeset for a user-facing change
 ```
 

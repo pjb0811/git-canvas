@@ -1,3 +1,10 @@
 # pnpm 11+ reads only auth and registry settings from .npmrc, so pnpm
 # settings live here.
 strictPeerDependencies: false
+
+# Neither plugin lists ESLint 10 as a supported peer yet, but both work with it
+# as configured in eslint.config.js.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'
+    eslint-plugin-react>eslint: '10'

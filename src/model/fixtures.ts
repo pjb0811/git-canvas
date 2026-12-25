@@ -46,6 +46,7 @@ const commits: readonly Commit[] = [
   },
 ];
 
+/** A merged branch, an unloaded parent, and each kind of ref. */
 export const repositoryState: RepositoryState = {
   commits,
   refs: [
@@ -61,6 +62,113 @@ export const repositoryState: RepositoryState = {
   ],
   head: { type: 'branch', name: 'main' },
   hasMore: true,
+};
+
+/** One branch without merges, down to the root commit. */
+export const linearState: RepositoryState = {
+  commits: [
+    {
+      oid: 'c3',
+      parents: ['b2'],
+      message: 'fix: handle empty input',
+      author: signature('Alice', 1_767_225_700),
+    },
+    {
+      oid: 'b2',
+      parents: ['a1'],
+      message: 'feat: add the parser',
+      author: signature('Bob', 1_767_225_600),
+    },
+    {
+      oid: 'a1',
+      parents: [],
+      message: 'chore: set up the project',
+      author: signature('Alice', 1_767_225_500),
+    },
+  ],
+  refs: [{ type: 'branch', name: 'main', oid: 'c3' }],
+  head: { type: 'branch', name: 'main' },
+};
+
+/** `main` and `feature` have both moved on from `a1`; HEAD is on `feature`. */
+export const branchedState: RepositoryState = {
+  commits: [
+    {
+      oid: 'd4',
+      parents: ['b2'],
+      message: 'feat: finish the search box',
+      author: signature('Bob', 1_767_225_800),
+    },
+    {
+      oid: 'c3',
+      parents: ['a1'],
+      message: 'fix: correct the page title',
+      author: signature('Alice', 1_767_225_700),
+    },
+    {
+      oid: 'b2',
+      parents: ['a1'],
+      message: 'feat: start the search box',
+      author: signature('Bob', 1_767_225_600),
+    },
+    {
+      oid: 'a1',
+      parents: [],
+      message: 'chore: set up the project',
+      author: signature('Alice', 1_767_225_500),
+    },
+  ],
+  refs: [
+    { type: 'branch', name: 'main', oid: 'c3' },
+    { type: 'branch', name: 'feature', oid: 'd4' },
+  ],
+  head: { type: 'branch', name: 'feature' },
+};
+
+/**
+ * Builds a history of `count` commits, the same one for the same `count`.
+ * Every tenth commit merges a side branch of one commit.
+ */
+export const createLargeState = (count: number): RepositoryState => {
+  const getOid = (index: number) => index.toString(16).padStart(8, '0');
+
+  // Index 0 is the root. At a merge, `index - 1` is the side branch commit and
+  // `index - 2` is the commit on `main` that both sides start from.
+  const isMerge = (index: number) => index > 0 && index % 10 === 0;
+
+  const getParents = (index: number) => {
+    if (index === 0) {
+      return [];
+    }
+
+    return isMerge(index)
+      ? [getOid(index - 2), getOid(index - 1)]
+      : [getOid(index - 1)];
+  };
+
+  const largeCommits = Array.from({ length: count }, (_, position): Commit => {
+    const index = count - 1 - position;
+
+    return {
+      oid: getOid(index),
+      parents: getParents(index),
+      message: isMerge(index)
+        ? `Merge branch 'topic-${index / 10}'`
+        : `feat: change number ${index}`,
+      author: signature(
+        index % 2 === 0 ? 'Alice' : 'Bob',
+        1_767_225_600 + index * 60,
+      ),
+    };
+  });
+
+  return {
+    commits: largeCommits,
+    refs: largeCommits
+      .slice(0, 1)
+      .map(({ oid }) => ({ type: 'branch', name: 'main', oid })),
+    head: { type: 'branch', name: 'main' },
+  };
 };
 
 export const fileDiffs: readonly FileDiff[] = [

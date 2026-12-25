@@ -13,6 +13,8 @@ pnpm check-types   # tsc -b
 pnpm test          # Vitest (jsdom)
 pnpm build         # tsc -b, then tsdown into dist/
 pnpm format        # Prettier
+pnpm storybook     # Storybook on port 6006
+pnpm build-storybook # static Storybook into storybook-static/
 pnpm changeset     # add a changeset for a user-facing change
 ```
 
@@ -22,6 +24,7 @@ CI (`.github/workflows/ci.yml`) runs lint, type check, test and build on every p
 
 - `src/index.ts`: the public API barrel. Export every public component and type from here.
 - `src/model/`: the public data types (commits, refs, diffs, repository state) and `fixtures.ts`, sample data for tests that is not exported.
+- `stories/` and `.storybook/`: Storybook stories and setup. Stories take their data from `src/model/fixtures.ts`. The theme toolbar only switches the canvas `color-scheme`.
 - `src/style.css`: the Tailwind v4 stylesheet, built to `dist/style.css` and exported as `@jbpark/git-canvas/style.css`. It leaves out Tailwind's preflight so it does not reset the host page.
 - `tsdown.config.ts`: the ESM build with type declarations and CSS extraction.
 

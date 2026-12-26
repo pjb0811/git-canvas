@@ -1,0 +1,5 @@
+@import '../src/style.css';
+
+/* The library stylesheet scans only src/, so add the files used here. */
+@source '../stories';
+@source './preview.tsx';

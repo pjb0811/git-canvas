@@ -2,6 +2,11 @@
 # settings live here.
 strictPeerDependencies: false
 
+# esbuild works without its install script, because the platform binary comes
+# as an optional dependency.
+allowBuilds:
+  esbuild: false
+
 # Neither plugin lists ESLint 10 as a supported peer yet, but both work with it
 # as configured in eslint.config.js.
 peerDependencyRules:

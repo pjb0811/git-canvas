@@ -6,3 +6,10 @@ strictPeerDependencies: false
 # as an optional dependency.
 allowBuilds:
   esbuild: false
+
+# Neither plugin lists ESLint 10 as a supported peer yet, but both work with it
+# as configured in eslint.config.js.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'
+    eslint-plugin-react>eslint: '10'

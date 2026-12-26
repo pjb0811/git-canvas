@@ -15,6 +15,7 @@ pnpm test:watch    # Vitest in watch mode
 pnpm test:coverage # Vitest with a coverage report in coverage/
 pnpm build         # tsc -b, then tsdown into dist/
 pnpm format        # Prettier
+pnpm format:check  # Prettier, without writing
 pnpm changeset     # add a changeset for a user-facing change
 ```
 
